@@ -1,0 +1,18 @@
+services:
+  mongo:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo:27017'}]}).ok }"]
+      interval: 5s
+  redis:
+    image: redis:7-alpine
+  api:
+    build: .
+    depends_on: { mongo: { condition: service_healthy }, redis: { condition: service_started } }
+    environment:
+      MONGO_URL: mongodb://mongo:27017/logitrack?replicaSet=rs0
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: change-me
+      SIMULATOR: demo
+    ports: ["4300:4300"]

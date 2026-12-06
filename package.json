@@ -1,0 +1,17 @@
+{
+  "name": "logitrack",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "npm -w apps/api test",
+    "test:e2e": "npm -w apps/web run test:e2e",
+    "typecheck": "npm -w apps/api run typecheck && npm -w apps/web run typecheck",
+    "build": "npm -w apps/api run build && npm -w apps/web run build",
+    "seed": "npm -w apps/api run seed",
+    "infra": "node scripts/infra-up.mjs"
+  }
+}
